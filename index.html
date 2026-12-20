@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09090c">
+<title>GILLA // VR Companion</title>
+<style>
+:root{--bg:#08080b;--panel:#111116;--panel2:#17171e;--red:#ff304f;--red2:#9d1830;--muted:#9a9aa6;--line:#3b1821;--white:#f4f4f7}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#35101b 0,transparent 38%),var(--bg);color:var(--white);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:1100px;margin:auto;padding:22px}.top{display:flex;align-items:center;justify-content:space-between;gap:14px;border:1px solid var(--line);background:#0e0d12dd;border-radius:18px;padding:18px 20px;box-shadow:0 0 28px #a0183020}
+.brand{font-weight:900;letter-spacing:.12em;font-size:clamp(22px,4vw,34px)}.brand span{color:var(--red)}.sub,.muted{color:var(--muted);font-size:12px;letter-spacing:.08em}.status{border:1px solid #236c48;color:#76e5a8;background:#102319;padding:6px 10px;border-radius:99px;font-size:11px;font-weight:800}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.tab,button{border:1px solid var(--line);background:#171117;color:#eee;border-radius:10px;padding:10px 14px;font-weight:700;cursor:pointer}.tab.active,button.primary{background:linear-gradient(135deg,#b51e39,#681124);border-color:#ed3554}.tab:hover,button:hover{filter:brightness(1.2)}button:focus-visible,.tab:focus-visible,input:focus-visible{outline:2px solid #ff7085;outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card{background:linear-gradient(145deg,#15141b,#0f0f14);border:1px solid var(--line);border-radius:16px;padding:18px;min-width:0}.card h2{font-size:16px;margin:0 0 5px}.card p{color:var(--muted);font-size:13px;margin:0 0 16px}.full{grid-column:1/-1}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0}.row label{font-weight:650}.value{color:#ff7186;font-weight:800;font-variant-numeric:tabular-nums}input[type=range]{width:100%;accent-color:var(--red)}input[type=checkbox]{width:19px;height:19px;accent-color:var(--red)}
+.switch{display:flex;align-items:center;gap:10px}.pill{border:1px solid #49202a;border-radius:99px;padding:4px 9px;color:#ff8495;font-size:11px}
+.preview{height:180px;border-radius:14px;border:1px solid #48202a;background:radial-gradient(circle at 50% 35%,#552030,#171018 58%,#0b0b0e);display:grid;place-items:center;overflow:hidden}.avatar{width:92px;height:116px;border-radius:42% 42% 24% 24%;background:linear-gradient(145deg,#ff4964,#731329);box-shadow:0 0 35px #ff304f55;position:relative}.avatar:before{content:"";position:absolute;width:68px;height:35px;border-radius:50%;background:#1b1016;top:25px;left:12px}.avatar:after{content:"";position:absolute;width:120px;height:12px;border-radius:50%;background:#ff7185;bottom:-5px;left:-14px;opacity:.55}
+.orelist{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.ore{padding:10px;border:1px solid #30232a;border-radius:9px;background:#111116;display:flex;justify-content:space-between}.dot{width:8px;height:8px;background:#65dc9b;border-radius:50%;display:inline-block;margin-right:7px}
+.notice{border-left:3px solid var(--red);padding:10px 13px;background:#1b1015;border-radius:8px;color:#c9c3c7;font-size:12px;margin-top:15px}.hidden{display:none}.actions{display:flex;gap:9px;flex-wrap:wrap}.foot{text-align:center;color:#777783;font-size:11px;padding:24px 0}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.full{grid-column:auto}.wrap{padding:13px}.top{align-items:flex-start}.orelist{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div><div class="brand">GILLA<span>//</span>VR</div><div class="sub">COMMUNITY COMPANION · QUEST 2 UI PROTOTYPE</div></div>
+  <div class="status">● LOCAL DEMO</div>
+</header>
+<nav aria-label="Main navigation">
+  <button class="tab active" data-tab="dashboard">Dashboard</button>
+  <button class="tab" data-tab="movement">Movement lab</button>
+  <button class="tab" data-tab="ores">Ore tracker</button>
+  <button class="tab" data-tab="cosmetics">Cosmetics</button>
+</nav>
+
+<main>
+<section id="dashboard" class="page">
+  <div class="grid">
+    <article class="card"><div class="sub">PROJECT STATUS</div><h2>Companion interface ready</h2><p>This standalone page runs locally in a browser. It does not connect to or change Gilla VR.</p><span class="pill">NO GAME INTEGRATION</span></article>
+    <article class="card"><div class="sub">TARGET DEVICE</div><h2>Meta Quest 2</h2><p>Open this HTML file in a compatible browser on a phone or PC. It is a web prototype, not a Quest mod installer.</p><span class="pill">RESPONSIVE WEB UI</span></article>
+    <article class="card full"><h2>Prototype modules</h2><p>Use the tabs to explore the local controls and previews.</p><div class="actions"><button class="primary" data-go="movement">Open movement lab</button><button data-go="ores">View ore tracker</button><button data-go="cosmetics">Preview cosmetics</button></div></article>
+  </div>
+  <div class="notice">Fair-play note: the movement controls below are visual/simulation settings only. They do not change player movement, flight, platforms, inventory, levels, or coins in public servers.</div>
+</section>
+
+<section id="movement" class="page hidden">
+  <div class="grid">
+    <article class="card">
+      <h2>Movement tuning</h2><p>Adjust values for the local demo display.</p>
+      <div class="row"><label for="speed">Speed multiplier</label><span class="value" id="speedVal">1.0×</span></div>
+      <input id="speed" type="range" min="1" max="3" step=".1" value="1">
+      <div class="row"><label for="jump">Jump scale</label><span class="value" id="jumpVal">1.0×</span></div>
+      <input id="jump" type="range" min="0.5" max="2" step=".1" value="1">
+      <div class="row"><label for="smooth">Smoothness</label><span class="value" id="smoothVal">60%</span></div>
+      <input id="smooth" type="range" min="0" max="100" value="60">
+    </article>
+    <article class="card">
+      <h2>Sandbox prototypes</h2><p>Toggle the concept previews. No game actions are performed.</p>
+      <div class="row"><label class="switch"><input type="checkbox" id="flight"> Flight concept preview</label><span class="pill" id="flightState">OFF</span></div>
+      <div class="row"><label class="switch"><input type="checkbox" id="platform"> Platform concept preview</label><span class="pill" id="platformState">OFF</span></div>
+      <div class="preview" id="movementPreview"><div class="avatar"></div></div>
+      <div class="muted" id="movementCaption" style="margin-top:10px">Preview idle · local interface only</div>
+    </article>
+  </div>
+</section>
+
+<section id="ores" class="page hidden">
+  <div class="grid">
+    <article class="card">
+      <h2>Ore tracker demo</h2><p>Sample checklist for a private test map or your own game project. Not connected to live Gilla data.</p>
+      <div class="orelist" id="oreList"></div>
+      <div class="actions" style="margin-top:14px"><button class="primary" id="markAll">Mark sample set found</button><button id="resetOres">Reset</button></div>
+    </article>
+    <article class="card">
+      <h2>Collection summary</h2><div class="value" style="font-size:34px" id="oreCount">0 / 6</div><p>Sample entries checked</p>
+      <div class="notice">This is a manual demo checklist. It does not reveal hidden locations, scan servers, or collect items.</div>
+    </article>
+  </div>
+</section>
+
+<section id="cosmetics" class="page hidden">
+  <div class="grid">
+    <article class="card">
+      <h2>Cosmetic preview studio</h2><p>Preview original sample styles locally. These are not official Gilla items or unlocks.</p>
+      <div class="preview"><div class="avatar" id="cosmeticAvatar"></div></div>
+      <div class="row"><label for="style">Sample style</label><select id="style" style="background:#171117;color:white;border:1px solid #54202b;padding:9px;border-radius:8px"><option value="red">Crimson</option><option value="ice">Arctic</option><option value="gold">Solar</option><option value="violet">Violet</option></select></div>
+      <div class="row"><label for="glow">Glow intensity</label><span class="value" id="glowVal">50%</span></div><input id="glow" type="range" min="0" max="100" value="50">
+    </article>
+    <article class="card">
+      <h2>Collection preview</h2><p>Cosmetic ideas for a personal prototype.</p>
+      <div class="orelist"><div class="ore">Crimson shell <span>01</span></div><div class="ore">Arctic shell <span>02</span></div><div class="ore">Solar shell <span>03</span></div><div class="ore">Violet shell <span>04</span></div></div>
+      <div class="notice">No account changes, purchases, unlocks, or inventory edits are made.</div>
+    </article>
+  </div>
+</section>
+</main>
+<footer class="foot">GILLA // VR COMPANION · STANDALONE LOCAL PROTOTYPE · v1.0</footer>
+</div>
+<script>
+const tabs=[...document.querySelectorAll('.tab')], pages=[...document.querySelectorAll('.page')];
+function showPage(id){pages.forEach(p=>p.classList.toggle('hidden',p.id!==id));tabs.forEach(t=>t.classList.toggle('active',t.dataset.tab===id));}
+tabs.forEach(t=>t.addEventListener('click',()=>showPage(t.dataset.tab)));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.go)));
+[['speed','speedVal','×'],['jump','jumpVal','×'],['smooth','smoothVal','%'],['glow','glowVal','%']].forEach(([id,out,suffix])=>{const el=document.getElementById(id),v=document.getElementById(out);el.addEventListener('input',()=>v.textContent=(id==='speed'||id==='jump'?Number(el.value).toFixed(1):el.value)+suffix)});
+function togglePreview(id,stateId){const on=document.getElementById(id).checked;document.getElementById(stateId).textContent=on?'ON':'OFF';document.getElementById(stateId).style.color=on?'#76e5a8':'#ff8495';const f=document.getElementById('flight').checked,p=document.getElementById('platform').checked;document.getElementById('movementCaption').textContent=f&&p?'Flight + platform concepts enabled in preview':f?'Flight concept preview enabled':p?'Platform concept preview enabled':'Preview idle · local interface only';document.getElementById('movementPreview').style.transform=f?'translateY(-5px)':'none';}
+['flight','platform'].forEach(id=>document.getElementById(id).addEventListener('change',()=>togglePreview(id,id+'State')));
+const oreNames=['Ruby shard','Iron chunk','Crystal cluster','Amber fragment','Moonstone','Obsidian'];let found=new Set();
+function renderOres(){document.getElementById('oreList').innerHTML=oreNames.map((n,i)=>`<label class="ore"><span>${n}</span><input type="checkbox" data-ore="${i}" ${found.has(i)?'checked':''}></label>`).join('');document.querySelectorAll('[data-ore]').forEach(c=>c.addEventListener('change',()=>{const i=Number(c.dataset.ore);c.checked?found.add(i):found.delete(i);updateCount()}));updateCount()}
+function updateCount(){document.getElementById('oreCount').textContent=`${found.size} / ${oreNames.length}`}
+document.getElementById('markAll').addEventListener('click',()=>{found=new Set(oreNames.map((_,i)=>i));renderOres()});document.getElementById('resetOres').addEventListener('click',()=>{found.clear();renderOres()});renderOres();
+const styles={red:['#ff4964','#731329'],ice:['#8be8ff','#176080'],gold:['#ffd166','#88520c'],violet:['#c18aff','#55228b']};
+function updateCosmetic(){const [a,b]=styles[document.getElementById('style').value],g=Number(document.getElementById('glow').value);const av=document.getElementById('cosmeticAvatar');av.style.background=`linear-gradient(145deg,${a},${b})`;av.style.boxShadow=`0 0 ${g/2}px ${a}88`;av.style.filter=`brightness(${.75+g/400})`}
+document.getElementById('style').addEventListener('change',updateCosmetic);document.getElementById('glow').addEventListener('input',updateCosmetic);updateCosmetic();
+</script>
+</body>
+</html>
